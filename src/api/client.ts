@@ -16,7 +16,7 @@ class ApiClient {
     private instance: AxiosInstance;
 
     constructor() {
-        const baseUrl = import.meta.env.VITE_API_URL ?? 'localhost:8521';
+        const baseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:8521';
 
         this.instance = axios.create({
             baseURL: baseUrl,

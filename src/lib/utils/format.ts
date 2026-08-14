@@ -41,3 +41,33 @@ export function getTimeRemaining(expiry: number): string {
 
     return t;
 };
+
+export function getTimeAgo(timestamp: number): string {
+    const length = Math.floor(Date.now() / 1000) - timestamp;
+
+    if (length < 60) {
+        return 'just now';
+    }
+
+    const units: [number, string][] = [
+        [365 * 86400, 'y'],
+        [30 * 86400, 'mo'],
+        [7 * 86400, 'w'],
+        [86400, 'd'],
+        [3600, 'h'],
+        [60, 'm'],
+    ];
+
+    for (const [seconds, label] of units) {
+        const amount = Math.floor(length / seconds);
+        if (amount >= 1) {
+            return `${amount}${label} ago`;
+        }
+    }
+
+    return 'just now';
+}
+
+export function getExactDate(timestamp: number): string {
+    return new Date(timestamp * 1000).toLocaleString();
+}

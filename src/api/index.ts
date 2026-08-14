@@ -1,6 +1,7 @@
 export { apiClient, ApiError } from './client';
 export { pasteApi } from './services/paste.service';
 export { commentApi } from './services/comment.service';
+export { adminApi } from './services/admin.service';
 
 export type {
     CreatePasteRequest,

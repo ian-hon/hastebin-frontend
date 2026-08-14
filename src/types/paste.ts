@@ -16,6 +16,8 @@ export interface Paste {
     created_at: number;
     expires_at?: number;
     forked_from?: number;
+    check_count: number;
+    suspicion_level: number;
 }
 
 export type ChecksumPair = string[];
